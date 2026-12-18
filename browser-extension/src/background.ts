@@ -17,7 +17,6 @@
 interface GenerateRequest {
     kind: "generate";
     prompt: string;
-    maxTokens: number;
     serverUrl?: string;
     modelPath?: string;
 }
@@ -187,7 +186,9 @@ chrome.runtime.onMessage.addListener((
     }
     if (msg.kind === "generate") {
         loadSettings().then((s) =>
-            streamGenerate(s, msg.prompt, msg.maxTokens)
+            // maxTokens comes from the saved settings, not the message,
+            // so the value set on the options page takes effect (#72).
+            streamGenerate(s, msg.prompt, s.maxTokens)
         ).catch((e: Error) =>
             broadcastDone("error", 0, e.message));
         sendResponse({ ok: true });

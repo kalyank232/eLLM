@@ -54,6 +54,12 @@ npm run build
 # chrome://extensions → Load unpacked → point at dist/
 ```
 
+To run the tests (Node 22.18 or newer; no `npm install` needed):
+
+```
+npm test
+```
+
 To package for the stores:
 
 ```
